@@ -1,7 +1,7 @@
 node_modules/
 venv/
 __pycache__/
-*.pkl
+# *.pkl (Removed)
 .DS_Store
 .env
 
@@ -9,7 +9,7 @@ __pycache__/
 # Backend
 venv/
 __pycache__/
-*.pkl
+# *.pkl (Removing this to allow model deployment)
 
 # Frontend
 node_modules/
