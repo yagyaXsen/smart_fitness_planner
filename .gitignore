@@ -5,3 +5,13 @@ __pycache__/
 .DS_Store
 .env
 
+
+# Backend
+venv/
+__pycache__/
+*.pkl
+
+# Frontend
+node_modules/
+dist/
+

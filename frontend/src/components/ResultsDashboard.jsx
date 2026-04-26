@@ -141,7 +141,7 @@ export default function ResultsDashboard({ results, onReset, onRegenerate }) {
             Start Over
         </button>
         <button onClick={onRegenerate} className="px-8 py-3 rounded-full bg-black text-white hover:bg-gray-800 transition-colors font-medium shadow-md flex items-center gap-2">
-            Regenerate Plan 🔄
+            Regenerate Plan
         </button>
       </div>
 

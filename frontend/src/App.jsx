@@ -86,7 +86,6 @@ function App() {
       
       {/* Footer */}
       <footer className="relative z-10 w-full py-6 text-center text-gray-400 text-sm">
-        Powered by React, Tailwind CSS, & FastAPI
       </footer>
     </div>
   );
