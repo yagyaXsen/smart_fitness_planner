@@ -1,54 +1,143 @@
-# Smart Fitness Planner 💪
+# Smart Fitness Planner (ML-Based)
 
-Smart Fitness Planner is an end-to-end Machine Learning-driven web application designed to provide highly personalized fitness and nutrition recommendations. By analyzing a user's physical profile (height, weight, age, gender) along with their lifestyle (activity level) and goals, the system intelligently predicts macronutrient needs and generates a custom, dynamic workout and meal plan.
+Smart Fitness Planner is an end-to-end machine learning-powered web application that provides personalized fitness and nutrition recommendations.
 
-## 🧠 ML Pipeline
-
-The project implements a robust Scikit-Learn pipeline to handle the end-to-end data processing and prediction:
-
-1. **Input**: User physical attributes and goals are collected via a React frontend.
-2. **Feature Engineering**: 
-   - **BMI** (Body Mass Index) is calculated from height and weight.
-   - **BMR** (Basal Metabolic Rate) is calculated using the Mifflin-St Jeor Equation.
-   - **Activity Multiplier** is applied based on lifestyle.
-   - **Goal Encoding** is performed to map string goals to numerical weights (-1 for loss, 1 for gain).
-3. **Scaling**: Features are standardized using `StandardScaler`.
-4. **Modeling**: The data is passed through multiple regression models to predict exact targets.
-5. **Post-Processing**: Continuous outputs are converted into human-readable confidence ranges (±5-10%).
-6. **Recommendation Engine**: A custom rule-based engine (`rule_engine.py`) takes the ML goal classification and activity level to build custom, daily workout splits (3-day, 5-day, or 6-day) and balanced meal options.
-
-## 🤖 Models Used
-
-### Multi-Output Regression (Nutrition Prediction)
-We trained and compared multiple models to predict 4 distinct continuous variables simultaneously: Calories, Protein (g), Carbohydrates (g), and Fats (g).
-- **Linear Regression**: Used as the baseline model.
-- **Random Forest Regressor**: Selected as the final model due to its superior performance in handling the non-linear relationships between body metrics and nutritional targets.
-
-### KMeans Clustering (User Segmentation)
-We use an unsupervised **KMeans** clustering model to group users based on their Height, Weight, and BMI. The model identifies 3 distinct clusters (Lean, Normal, Overweight) which help tailor the tone of the UI and estimate progress.
-
-## 📊 Evaluation Metrics
-
-During the model evaluation phase on the synthetic dataset, the models achieved the following metrics (Multi-Output Averages):
-
-* **Linear Regression**:
-  * R² Score: `0.3228`
-  * Mean Absolute Error (MAE): `114.0136`
-* **Random Forest Regressor** (Selected):
-  * R² Score: `0.3307`
-  * Mean Absolute Error (MAE): `108.5890`
-
-*Note: As this model is trained on a generalized synthetic nutritional dataset, the R² score reflects the high variance in human dietary habits rather than pure mathematical error. The Random Forest successfully minimizes the absolute error across all 4 macronutrient targets.*
-
-## 📁 Dataset
-
-The model is trained on a dataset containing varying physical profiles alongside their corresponding dietary requirements. The dataset is located in `data/dataset.csv`. Features include Gender, Age, Height, Weight, and Activity Level, with target labels for daily Calories, Protein, Carbohydrates, and Fat.
+By analyzing user attributes such as height, weight, age, gender, activity level, and fitness goals, the system predicts macronutrient requirements and generates custom workout routines and meal plans.
 
 ---
 
-## 🏗️ Project Architecture
+## Project Overview
 
-The project has been refactored into a highly modular, production-ready backend service:
+This project demonstrates the application of machine learning in personalized health and fitness planning.
+
+The system:
+
+* Predicts daily calorie and macronutrient requirements
+* Generates adaptive workout plans
+* Provides dynamic meal recommendations
+* Combines machine learning models with rule-based logic for personalization
+
+---
+
+## Machine Learning Pipeline
+
+```text
+User Input → Feature Engineering → ML Model → Prediction → Recommendation
+```
+
+### Input Features
+
+* Age
+* Gender
+* Height (cm)
+* Weight (kg)
+* Activity Level
+* Goal (Fat Loss / Maintain / Muscle Gain)
+
+---
+
+### Feature Engineering
+
+* BMI (Body Mass Index) derived from height and weight
+* BMR (Basal Metabolic Rate) using the Mifflin-St Jeor Equation
+* Activity multiplier based on lifestyle
+* Goal encoding (-1: loss, 0: maintain, 1: gain)
+
+---
+
+## Models Used
+
+### Multi-Output Regression (Nutrition Prediction)
+
+A multi-output regression approach is used to predict:
+
+* Calories
+* Protein (g)
+* Carbohydrates (g)
+* Fats (g)
+
+Models:
+
+* Linear Regression (baseline)
+* Random Forest Regressor (selected model)
+
+Random Forest was selected due to its ability to capture non-linear relationships between body metrics and nutritional requirements.
+
+---
+
+### KMeans Clustering (User Segmentation)
+
+An unsupervised learning approach used to segment users based on:
+
+* Height
+* Weight
+* BMI
+
+Clusters:
+
+* Lean
+* Normal
+* Overweight
+
+This segmentation improves personalization and contextual recommendations.
+
+---
+
+## Model Evaluation
+
+Models were evaluated using:
+
+* R² Score (goodness of fit)
+* Mean Absolute Error (MAE) (prediction error)
+
+### Results (Multi-Output Average)
+
+| Model                    | R² Score | MAE    |
+| ------------------------ | -------- | ------ |
+| Linear Regression        | 0.3228   | 114.01 |
+| Random Forest (Selected) | 0.3307   | 108.58 |
+
+Random Forest achieved better performance and was selected as the final model.
+
+---
+
+## Visualization
+
+The project includes evaluation visualization:
+
+* Actual vs Predicted Calories
+
+This helps validate model performance and understand prediction behavior.
+
+---
+
+## Recommendation System
+
+### Workout Planning
+
+* Dynamic workout splits (3-day, 5-day, 6-day)
+* Based on:
+
+  * Goal
+  * Activity level
+  * Cluster classification
+
+---
+
+### Diet Planning
+
+* Multiple meal options per category
+* Rule-based personalization:
+
+| Goal        | Strategy                  |
+| ----------- | ------------------------- |
+| Muscle Gain | High calorie, high carb   |
+| Fat Loss    | Low calorie, high protein |
+| Maintain    | Balanced diet             |
+
+---
+
+## Project Architecture
 
 ```text
 smart_fitness_planner/
@@ -74,4 +163,32 @@ smart_fitness_planner/
 ```
 
 ---
-*Built as a comprehensive ML portfolio project demonstrating feature engineering, scikit-learn pipelines, clustering, model comparison, and full-stack integration.*
+
+## Dataset
+
+* Synthetic dataset (500+ samples)
+* Includes physical attributes, activity levels, and nutritional targets
+* Designed to simulate realistic fitness scenarios
+
+---
+
+## Key Highlights
+
+* Multi-output regression for macronutrient prediction
+* Feature engineering (BMI, BMR, activity multiplier)
+* Model comparison (Linear Regression vs Random Forest)
+* KMeans clustering for user segmentation
+* Hybrid system (machine learning + rule-based recommendations)
+* End-to-end full-stack implementation
+
+---
+
+## Disclaimer
+
+This project is for educational purposes only and does not replace professional medical or fitness advice.
+
+---
+
+## Author
+
+Alok Kumar
