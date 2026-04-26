@@ -75,7 +75,7 @@ function App() {
         {/* Content Area */}
         <div className="w-full flex justify-center">
           {error && (
-            <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-red-500/20 border border-red-500/50 text-red-100 px-6 py-3 rounded-lg z-50 animate-fade-in shadow-xl backdrop-blur-md">
+            <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-red-600 border border-red-700 text-white px-8 py-4 rounded-xl z-50 animate-fade-in shadow-2xl font-bold">
               {error}
             </div>
           )}
