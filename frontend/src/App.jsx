@@ -23,7 +23,9 @@ function App() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to fetch plan from server');
+        const errorData = await response.json();
+        const errorMessage = errorData.detail?.[0]?.msg || 'Failed to fetch plan from server';
+        throw new Error(errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1));
       }
 
       const data = await response.json();

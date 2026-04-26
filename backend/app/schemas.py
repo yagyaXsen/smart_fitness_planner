@@ -1,10 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Dict, Any, List
 
 class UserInput(BaseModel):
-    height: float
-    weight: float
-    age: int
+    height: float = Field(..., gt=50, lt=250, description="Height in cm")
+    weight: float = Field(..., gt=10, lt=300, description="Weight in kg")
+    age: int = Field(..., gt=10, lt=100, description="Age in years")
     gender: str
     goal: str
     activity_level: str = "Moderately Active"
