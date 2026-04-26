@@ -304,24 +304,32 @@ def get_dynamic_workout_plan(goal, activity_level="moderately active"):
     
     return generated_plans
 
-def get_dynamic_meal_plan(goal):
+def get_dynamic_meal_plan(goal, dietary_preference="non-vegetarian"):
     goal = str(goal).lower()
+    pref = str(dietary_preference).lower()
     
     dynamic_meals = {}
     
     for meal_type, options in MEALS.items():
-        valid_options = options
-        
-        if goal == 'gain':
-            valid_options = [m for m in options if 'high-calorie' in m['tags'] or 'high-carb' in m['tags']]
-        elif goal == 'loss':
-            valid_options = [m for m in options if 'low-calorie' in m['tags'] or ('high-protein' in m['tags'] and 'high-calorie' not in m['tags'])]
+        # First filter by dietary preference
+        if pref == "vegetarian":
+            valid_options = [m for m in options if 'veg' in m['tags']]
+        else:
+            valid_options = options # Non-veg can eat both
             
-        if len(valid_options) < 2:
-            valid_options = options # Fallback
+        # Then filter by goal
+        if goal == 'gain':
+            goal_options = [m for m in valid_options if 'high-calorie' in m['tags'] or 'high-carb' in m['tags']]
+        elif goal == 'loss':
+            goal_options = [m for m in valid_options if 'low-calorie' in m['tags'] or ('high-protein' in m['tags'] and 'high-calorie' not in m['tags'])]
+        else:
+            goal_options = valid_options
+            
+        if len(goal_options) < 1:
+            goal_options = valid_options # Fallback if goal specific doesn't exist
             
         # Select 2 random options
-        selected = random.sample(valid_options, min(2, len(valid_options)))
+        selected = random.sample(goal_options, min(2, len(goal_options)))
         dynamic_meals[meal_type] = selected
         
     return dynamic_meals

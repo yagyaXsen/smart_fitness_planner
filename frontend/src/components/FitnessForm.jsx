@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 export default function FitnessForm({ onSubmit, loading }) {
   const [formData, setFormData] = useState({
-    height: '', weight: '', age: '', gender: 'Male', goal: 'Maintain', activityLevel: 'Moderately Active'
+    height: '', weight: '', age: '', gender: 'Male', goal: 'Maintain', activityLevel: 'Moderately Active', dietaryPreference: 'Non-Vegetarian'
   });
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -15,7 +15,8 @@ export default function FitnessForm({ onSubmit, loading }) {
         age: parseInt(formData.age),
         gender: formData.gender,
         goal: formData.goal,
-        activity_level: formData.activityLevel
+        activity_level: formData.activityLevel,
+        dietary_preference: formData.dietaryPreference
     });
   };
 
@@ -56,6 +57,14 @@ export default function FitnessForm({ onSubmit, loading }) {
                 <option value="Gain">Muscle Gain</option>
               </select>
           </div>
+        </div>
+
+        <div className="flex flex-col">
+            <label className="text-sm text-gray-600 mb-1 ml-1">Dietary Preference</label>
+            <select name="dietaryPreference" value={formData.dietaryPreference} onChange={handleChange} className="glass-input">
+                <option value="Vegetarian">Vegetarian Only</option>
+                <option value="Non-Vegetarian">Non-Vegetarian (Include Veg)</option>
+            </select>
         </div>
 
         <div className="flex flex-col">

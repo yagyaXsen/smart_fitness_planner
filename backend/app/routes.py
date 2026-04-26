@@ -28,7 +28,7 @@ def predict_plan(user_input: UserInput):
     
     # Get recommendation plans
     workout_plan = get_dynamic_workout_plan(user_input.goal.lower(), user_input.activity_level)
-    dynamic_meals = get_dynamic_meal_plan(user_input.goal.lower())
+    dynamic_meals = get_dynamic_meal_plan(user_input.goal.lower(), user_input.dietary_preference)
     
     # Get cluster interpretation
     cluster_name = interpret_cluster(bmi)

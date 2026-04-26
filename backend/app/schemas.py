@@ -8,6 +8,7 @@ class UserInput(BaseModel):
     gender: str
     goal: str
     activity_level: str = "Moderately Active"
+    dietary_preference: str = "Non-Vegetarian"
 
 class PredictionResponse(BaseModel):
     bmi: Dict[str, Any]
