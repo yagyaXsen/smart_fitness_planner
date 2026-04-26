@@ -19,15 +19,20 @@ def get_progress_estimate(goal: str, pred_weight_change: float) -> str:
     
     # If maintaining or change is negligible
     if 'maintain' in goal or abs_change < 0.05:
-        return "Maintenance: Focus on body recomposition and consistency"
+        # Estimate a slow, natural body recomposition rate in grams
+        return "50 - 150g muscle gain (recomposition)"
     
     # Ensure a visible range even for small changes
     low_prog = max(0.1, abs_change * 0.8)
     high_prog = max(0.2, abs_change * 1.2)
     
-    # Determine direction based on goal to ensure professional phrasing
+    # Determine direction based on goal
     action = "gained" if 'gain' in goal else "lost"
     
+    # Use grams for values under 0.5kg for better UX
+    if high_prog < 0.5:
+        return f"{int(low_prog*1000)} - {int(high_prog*1000)}g {action} per week"
+        
     return f"{low_prog:.2f} - {high_prog:.2f} kg {action} per week"
 
 def get_muscle_gain_estimate(goal: str, pred_weight_change: float) -> str:
