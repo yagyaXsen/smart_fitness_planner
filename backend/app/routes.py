@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.schemas import UserInput, PredictionResponse
 from app.services.predictor import predictor_service
-from app.services.clustering import interpret_cluster, get_progress_estimate
+from app.services.clustering import interpret_cluster, get_progress_estimate, get_muscle_gain_estimate
 from app.services.recommender import get_dynamic_workout_plan, get_dynamic_meal_plan
 
 router = APIRouter()
@@ -33,6 +33,7 @@ def predict_plan(user_input: UserInput):
     # Get cluster interpretation
     cluster_name = interpret_cluster(bmi)
     progress_estimate = get_progress_estimate(user_input.goal, pred_weight_change)
+    muscle_estimate = get_muscle_gain_estimate(user_input.goal, pred_weight_change)
     
     return PredictionResponse(
         bmi={
@@ -54,6 +55,7 @@ def predict_plan(user_input: UserInput):
         workout_plan=workout_plan,
         meal_plan=dynamic_meals,
         progress_estimate=progress_estimate,
+        muscle_gain_estimate=muscle_estimate,
         cluster_type=cluster_name,
         explanation_text=results["explanation"],
         similar_user_recommendation=""

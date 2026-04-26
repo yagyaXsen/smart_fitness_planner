@@ -78,6 +78,12 @@ export default function ResultsDashboard({ results, onReset, onRegenerate }) {
                 <li className="flex justify-between items-center"><span className="text-gray-800 font-bold">Carbs</span><span className="font-semibold text-black">{results.confidence_ranges?.carbs || `${results.macros?.carbs_g}g`}</span></li>
                 <li className="flex justify-between items-center"><span className="text-gray-800 font-bold">Fat</span><span className="font-semibold text-black">{results.confidence_ranges?.fat || `${results.macros?.fat_g}g`}</span></li>
             </ul>
+            {results.muscle_gain_estimate && results.muscle_gain_estimate !== "N/A (Focus on maintenance/loss)" && (
+              <div className="mt-6 pt-4 border-t border-gray-200">
+                <h4 className="text-gray-500 text-xs font-bold uppercase tracking-wider mb-2">Muscle Gain Potential</h4>
+                <p className="text-sm font-semibold text-blue-600">{results.muscle_gain_estimate}</p>
+              </div>
+            )}
         </div>
 
         {/* Weekly Workout Plans (Dynamic) */}

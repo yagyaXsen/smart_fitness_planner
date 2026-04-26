@@ -18,6 +18,7 @@ class PredictionResponse(BaseModel):
     workout_plan: List[Dict[str, Any]]
     meal_plan: Dict[str, List[Dict[str, Any]]]
     progress_estimate: str
+    muscle_gain_estimate: str
     cluster_type: str
     explanation_text: str
     similar_user_recommendation: str

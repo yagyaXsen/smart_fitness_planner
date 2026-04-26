@@ -29,3 +29,16 @@ def get_progress_estimate(goal: str, pred_weight_change: float) -> str:
     action = "gained" if 'gain' in goal else "lost"
     
     return f"{low_prog:.2f} - {high_prog:.2f} kg {action} per week"
+
+def get_muscle_gain_estimate(goal: str, pred_weight_change: float) -> str:
+    """
+    Estimates muscle gain specifically (usually 50-70% of total gain for natural trainees).
+    """
+    if 'gain' not in goal.lower() or pred_weight_change <= 0:
+        return "N/A (Focus on maintenance/loss)"
+        
+    # Assume 60% of total gain is muscle if done optimally
+    muscle_low = abs(pred_weight_change) * 0.4
+    muscle_high = abs(pred_weight_change) * 0.7
+    
+    return f"{muscle_low:.2f} - {muscle_high:.2f} kg muscle mass per week"
