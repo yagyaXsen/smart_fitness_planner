@@ -7,8 +7,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 
-from backend.app.ml.preprocess import extract_goal, map_activity_level, calculate_bmr
-from backend.app.ml.evaluate import evaluate_models, save_metrics_and_plot
+from app.ml.preprocess import extract_goal, map_activity_level, calculate_bmr
+from app.ml.evaluate import evaluate_models, save_metrics_and_plot
 
 def main():
     # Construct paths relative to this script

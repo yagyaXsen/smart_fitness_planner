@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException
-from backend.app.schemas import UserInput, PredictionResponse
-from backend.app.services.predictor import predictor_service
-from backend.app.services.clustering import interpret_cluster, get_progress_estimate
-from backend.app.services.recommender import get_dynamic_workout_plan, get_dynamic_meal_plan
+from app.schemas import UserInput, PredictionResponse
+from app.services.predictor import predictor_service
+from app.services.clustering import interpret_cluster, get_progress_estimate
+from app.services.recommender import get_dynamic_workout_plan, get_dynamic_meal_plan
 
 router = APIRouter()
 

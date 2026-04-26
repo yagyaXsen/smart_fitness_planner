@@ -3,8 +3,8 @@ import joblib
 import pandas as pd
 from typing import Dict, Any
 
-from backend.app.schemas import UserInput
-from backend.app.ml.preprocess import calculate_bmr, map_activity_level, extract_goal
+from app.schemas import UserInput
+from app.ml.preprocess import calculate_bmr, map_activity_level, extract_goal
 
 class PredictorService:
     def __init__(self):
