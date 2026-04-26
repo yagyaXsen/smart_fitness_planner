@@ -14,14 +14,18 @@ def get_progress_estimate(goal: str, pred_weight_change: float) -> str:
     """
     Formats the progress range based on the predicted weight change and goal.
     """
-    if goal.lower() == 'maintain':
-        return "Weight maintained, slow body recomposition"
+    goal = goal.lower()
+    abs_change = abs(pred_weight_change)
     
-    low_prog = abs(pred_weight_change) * 0.8
-    high_prog = abs(pred_weight_change) * 1.2
-    action = "gained" if pred_weight_change > 0 else "lost"
+    # If maintaining or change is negligible
+    if 'maintain' in goal or abs_change < 0.05:
+        return "Maintenance: Focus on body recomposition and consistency"
     
-    if goal.lower() == 'loss' and action == 'gained': 
-        action = 'lost' # Force text alignment
-        
-    return f"{low_prog:.1f} - {high_prog:.1f} kg {action} per week"
+    # Ensure a visible range even for small changes
+    low_prog = max(0.1, abs_change * 0.8)
+    high_prog = max(0.2, abs_change * 1.2)
+    
+    # Determine direction based on goal to ensure professional phrasing
+    action = "gained" if 'gain' in goal else "lost"
+    
+    return f"{low_prog:.2f} - {high_prog:.2f} kg {action} per week"
