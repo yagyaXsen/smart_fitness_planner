@@ -1,8 +1,22 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from app.routes import router
 
 app = FastAPI(title="Smart Fitness Planner API")
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request, exc):
+    errors = exc.errors()
+    # Get the first error message and make it more user friendly
+    err = errors[0]
+    field = err['loc'][-1].capitalize()
+    msg = err['msg']
+    return JSONResponse(
+        status_code=422,
+        content={"detail": f"Invalid {field}: {msg}"},
+    )
 
 app.add_middleware(
     CORSMiddleware,

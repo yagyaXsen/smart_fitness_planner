@@ -24,8 +24,10 @@ function App() {
 
       if (!response.ok) {
         const errorData = await response.json();
-        const errorMessage = errorData.detail?.[0]?.msg || 'Failed to fetch plan from server';
-        throw new Error(errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1));
+        const errorMessage = typeof errorData.detail === 'string' 
+          ? errorData.detail 
+          : errorData.detail?.[0]?.msg || 'Invalid input provided';
+        throw new Error(errorMessage);
       }
 
       const data = await response.json();
