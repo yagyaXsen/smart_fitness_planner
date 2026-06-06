@@ -1,4 +1,3 @@
-import React from 'react';
 
 const Card = ({ title, value, subtitle, delayClass }) => (
   <div className={`glass-card p-6 flex flex-col items-center justify-center text-center opacity-0 ${delayClass} transition-all hover:bg-gray-50 hover:scale-105 duration-300`}>

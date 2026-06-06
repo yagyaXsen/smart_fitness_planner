@@ -67,7 +67,7 @@ function App() {
               Smart Fitness Planner
             </h1>
             <p className="text-lg text-gray-600 max-w-xl mx-auto">
-              Get personalized macro targets and workout routines mapped to your goals using Machine Learning.
+              Get personalized macro targets and workout routines mapped to your goals.
             </p>
           </div>
         )}
