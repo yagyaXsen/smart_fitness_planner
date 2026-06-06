@@ -13,8 +13,8 @@ function App() {
     setError(null);
     setLastFormData(formData);
     try {
-      // In production, this should point to an environment variable matching the backend URL
-      const response = await fetch('https://smart-fitness-planner.onrender.com/predict', {
+      const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:8002';
+      const response = await fetch(`${backendUrl}/predict`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
